@@ -1,0 +1,87 @@
+# ==============================================================================
+# Binaries and Compiled Artifacts
+# ==============================================================================
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+bin/
+dist/
+build/
+email-dispatcher
+
+# Test binary, built with `go test -c`
+*.test
+*.out
+
+# ==============================================================================
+# Local Go Caches & Tools
+# ==============================================================================
+.gocache/
+.cache/
+
+# ==============================================================================
+# SQLite Databases & Runtime Files
+# ==============================================================================
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+test_*.db
+test_*.db-wal
+test_*.db-shm
+
+# ==============================================================================
+# Node.js & Next.js Frontend
+# ==============================================================================
+node_modules/
+*/node_modules/
+.pnp
+.pnp.js
+
+# Next.js internal build cache
+.next/
+*/.next/
+*.tsbuildinfo
+
+# Package manager debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ==============================================================================
+# Environment & Secret Variables
+# ==============================================================================
+.env
+.env*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ==============================================================================
+# OS & Editor Metadata
+# ==============================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE & Editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# ==============================================================================
+# Agent & Assistant Files
+# ==============================================================================
+.agents/

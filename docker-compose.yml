@@ -1,0 +1,39 @@
+services:
+  # Mock SMTP Server with Web Mailbox UI
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: email-dispatcher-mailpit
+    restart: unless-stopped
+    ports:
+      - "1025:1025" # SMTP port
+      - "8025:8025" # Web UI inbox
+    environment:
+      MP_MAX_MESSAGES: 5000
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+
+  # Enterprise Email Dispatcher & Next.js Console
+  dispatcher:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: email-dispatcher-app
+    restart: unless-stopped
+    depends_on:
+      - mailpit
+    ports:
+      - "8080:8080" # Next.js Console & Go REST API
+    environment:
+      - PORT=8080
+      - DB_PATH=/data/dispatcher.db
+      - SMTP_HOST=mailpit
+      - SMTP_PORT=1025
+      - SENDER_EMAIL=abhinavnarayandev@gmail.com
+      - LOG_FORMAT=text
+      - LOG_LEVEL=info
+    volumes:
+      - dispatcher-data:/data
+
+volumes:
+  dispatcher-data:
+    driver: local
